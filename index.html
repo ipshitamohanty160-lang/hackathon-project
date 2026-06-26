@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI.SPEEDRUN - Ultra Automation Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #070f12;
+            background-image: 
+                linear-gradient(rgba(255, 153, 50, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 153, 50, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #F1F6F4; 
+            padding: 40px 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'JetBrains Mono', monospace; }
+        
+        .container { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+        
+        header { text-align: center; margin-bottom: 50px; }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(0, 230, 118, 0.08);
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #00e676;
+            margin-bottom: 16px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #00e676;
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 12px #00e676;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 16px #00e676; }
+            100% { transform: scale(0.9); opacity: 0.5; }
+        }
+        
+        header h1 { 
+            color: #FFC801; 
+            font-size: 3.5rem; 
+            margin-bottom: 12px; 
+            text-shadow: 0 0 30px rgba(255,200,1,0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        header p { color: #A5C0BC; font-size: 1.2rem; max-width: 600px; margin: 0 auto; opacity: 0.9; }
+
+        .section-card { 
+            background: rgba(13, 27, 34, 0.45); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px; 
+            padding: 40px; 
+            margin-bottom: 40px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4); 
+            transition: border-color 0.4s ease;
+        }
+        .section-card:hover {
+            border-color: rgba(255, 153, 50, 0.2);
+        }
+        .section-title { color: #FFC801; font-size: 1.5rem; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; opacity: 0.95; }
+        
+        .price-container { text-align: center; padding: 20px 0; }
+        .toggle-btn { 
+            background: linear-gradient(135deg, #FF9932 0%, #FFC801 100%); 
+            color: #0d1b22; 
+            border: none; 
+            padding: 16px 36px; 
+            font-weight: 700; 
+            font-size: 1.05rem; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 4px 20px rgba(255, 153, 50, 0.4);
+        }
+        .toggle-btn:hover { 
+            transform: scale(1.04);
+            box-shadow: 0 8px 25px rgba(255, 200, 1, 0.6);
+        }
+        .price-display { font-size: 2.8rem; font-weight: bold; margin-top: 30px; font-family: 'JetBrains Mono', monospace; }
+
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .bento-item { 
+            background: rgba(7, 15, 18, 0.7); 
+            padding: 30px; 
+            border-radius: 14px; 
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255,153,50,0.08), transparent 40%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .bento-item:hover {
+            border-color: rgba(255, 153, 50, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 153, 50, 0.1);
+        }
+        .bento-item.wide { grid-column: span 2; background: linear-gradient(135deg, rgba(13,27,34,0.8) 0%, rgba(7,15,18,0.9) 100%); }
+        .bento-item h3 { color: #FFC801; margin-bottom: 14px; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; position: relative; z-index: 2; }
+        .bento-item p { color: #A5C0BC; font-size: 0.98rem; line-height: 1.6; position: relative; z-index: 2; }
+        
+        .avatar { width: 36px; height: 36px; background: linear-gradient(135deg, #FF9932, #FFC801); border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 12px; box-shadow: 0 0 10px rgba(255,153,50,0.3); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="status-badge"><span class="pulse-dot"></span> NEURAL PLATFORM ONLINE</div>
+            <h1>⚡ AI.SPEEDRUN</h1>
+            <p>High-Performance Architectural Layer for Massive Data Pipelines</p>
+        </header>
+
+        <!-- FEATURE 1: DYNAMIC MATRIX -->
+        <div class="section-card">
+            <h2 class="section-title">🔮 01 / Live Multi-Currency Control Matrix</h2>
+            <div class="price-container">
+                <button class="toggle-btn" id="billing-toggle">Switch to ANNUAL Billing</button>
+                <div class="price-display" id="price-output"></div>
+            </div>
+        </div>
+
+        <!-- FEATURE 2: COMPLEX BENTO GRID -->
+        <div class="section-card">
+            <h2 class="section-title">🍱 02 / Architectural Node Framework</h2>
+            <div class="bento-grid">
+                <div class="bento-item">
+                    <h3>⚡ Sub-12ms Latency</h3>
+                    <p>Quantifiable impact across every single deployment. Real-time neural operations optimized for raw speed pipelines.</p>
+                </div>
+                <div class="bento-item">
+                    <h3>🛡️ Secure Isolation</h3>
+                    <p>Complete data isolation with enterprise-grade architectural integrity built directly for global compliance protocols.</p>
+                </div>
+                <div class="bento-item">
+                    <h3>📈 10x Scale Engine</h3>
+                    <p>Engineered specifically for heavy developer traffic and massive API volume handling without any infrastructural downtime.</p>
+                </div>
+                <div class="bento-item wide">
+                    <h3>💡 Live User Validation</h3>
+                    <p style="font-style: italic; color: #E2EAE7; margin-bottom: 15px; font-size: 1.05rem;">"We migrated 40M records in under 3 minutes. The dynamic localized tiering model literally cut our operational overhead by 40% overnight."</p>
+                    <div style="font-size: 0.9rem; color: #FFC801; display: flex; align-items: center;"><span class="avatar"></span> <div><strong>Aakash Ahuja</strong><br><span style="color: #A5C0BC; font-size: 0.8rem;">Lead Infrastructure Architect</span></div></div>
+                </div>
+                <div class="bento-item">
+                    <h3>🌍 Edge Router</h3>
+                    <p>Global multi-region handshake consensus matrix delivering assets instantly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pricing = {
+            monthly: { INR: "₹800 / month", USD: "$10 / mo", EUR: "€9 / mo" },
+            annual: { INR: "₹6,400 / year (Save 33%)", USD: "$80 / yr", EUR: "€72 / yr" }
+        };
+
+        let currentMode = 'monthly';
+        const button = document.getElementById('billing-toggle');
+        const output = document.getElementById('price-output');
+
+        function renderPrice() {
+            const data = pricing[currentMode];
+            output.innerHTML = `
+                <div style="color: #FFC801; font-size: 3.2rem; margin-bottom: 8px; letter-spacing: -1px;">${data.INR}</div>
+                <div style="font-size: 1.4rem; opacity: 0.8; color: #A5C0BC; font-family: 'JetBrains Mono', monospace;">${data.USD} &nbsp;&bull;&nbsp; ${data.EUR}</div>
+            `;
+        }
+
+        button.addEventListener('click', () => {
+            currentMode = currentMode === 'monthly' ? 'annual' : 'monthly';
+            button.innerText = `Switch to ${currentMode === 'monthly' ? 'ANNUAL' : 'MONTHLY'} Billing`;
+            renderPrice();
+        });
+
+        // Dynamic Spotlight Effect on Cards
+        document.querySelectorAll('.bento-item').forEach(item => {
+            item.addEventListener('mousemove', e => {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                item.style.setProperty('--x', `${x}px`);
+                item.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        renderPrice();
+    </script>
+</body>
+</html>
